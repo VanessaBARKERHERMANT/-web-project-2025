@@ -2,30 +2,47 @@
 ///*------------*/                       
 
 //Entity Layer : All my objects
-
-using System.Security.Cryptography;
-
-///*------------*/                       
+                    
 namespace Domain
 {
     public class Product
     {
-        public int _id { get; set; }
-        public string _title { get; set; }
-        public string _description { get; set; }
-        public string _category { get; set; }       
-        public string _imageUrl { get; set; }//TODO: image url?
+        public int Id { get; set; }//TODO: automatic, Guid id?
+        public string Title { get; set; }
+        public string Description { get; set; } = string.Empty;
+        public string Category { get; set; }
+        public decimal Price { get; set; }
 
-        public int _artistId { get; set; }
-        public DateTime _dateCreated { get; set; } = DateTime.UtcNow;//TODO: change date
+        public string ImageUrl { get; set; }//TODO: image url? Like inside my project or Web
 
-        public decimal _price { get; set; }
-        public bool _isAvailable { get; set; } = true;
-        public int _stock { get; set; } = 1;
+        public int ArtisanID { get; set; }
+        
+        public bool IsAvailable { get; set; } = true;
+        public int Stock { get; set; } = 1;
 
-        public Product(_id _title_description_category_imageUrl_artistId_dateCreated_price_isAvailable_stock)
+
+        
+        public Product
+            (
+            int id, 
+            string title, 
+            string category, 
+            int artisanID, 
+            decimal price,  
+            bool isAvailable, 
+            int stock,
+            string imageUrl
+            )
+
         {
-            
+            this.Id = id;
+            this.Title = title;
+            this.Category = category;
+            this.ArtisanID = artisanID;
+            this.Price = price;
+            this.IsAvailable = isAvailable;
+            this.Stock = stock;
+            this.ImageUrl = imageUrl;
         }
 
     }
